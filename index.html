@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            width: 70%;
+            margin: auto;
+        }
+        .container > ul{
+            width: 100%;
+            padding: 0;
+        }
+        .container > div {
+            text-align: center;
+        } 
+        input {
+            width: 80%;
+            padding: 5px 15px
+        }
+        button {
+            padding: 5px 15px;
+            background: white;
+            outline: none;
+            border: 1.6px solid rgb(13, 112, 151);
+            border-radius: 5px;
+            transition: 0.1s ease-in-out
+        }
+        button:hover {
+            background-color: rgb(13, 112, 151);
+            color: #f1f1f1
+        }
+        button:active {
+            border: 1.6px solid rgb(13, 112, 151);
+            background-color: white;
+            color: black
+        }
+        ul {
+            width: 100%;
+        }
+        li {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-between;
+            width: 100%
+        }
+        .completed {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div>
+            <input type="text">
+            <button>Submit</button>
+        </div>
+        <ul></ul>
+    </div>
+    <script>
+
+        let todos = []
+        const ul = document.querySelector("ul")
+        const input = document.querySelector("input")
+        
+        const toggleComplete = (id) => {
+            todos.forEach((ele) => {
+                if (ele.id === id) ele.completed = !ele.completed
+            })
+            displayElement(todos)
+        }
+        
+        const deleteElement = id => {
+            todos = todos.filter(ele => ele.id != id)
+            return displayElement(todos)
+        }
+
+        const displayElement = todos => {
+            ul.innerHTML = ""
+            todos.forEach(({title: value, completed, id}) => {
+                const li = document.createElement("li")
+                const p = document.createElement("p")
+                if (completed) {
+                    p.setAttribute("class", "completed")
+                }
+                p.textContent = value
+    
+                const div = document.createElement("div")
+                const tick = document.createElement("button")
+                const cross = document.createElement("button")
+    
+                tick.textContent = '✔'
+                tick.addEventListener("click", () => toggleComplete(id))
+
+                cross.textContent = '✘'
+                cross.addEventListener("click", () => deleteElement(id))
+
+                div.append(tick, cross)
+                li.append(p, div)
+                ul.append(li)
+            })
+        }
+
+        document.querySelector("button").addEventListener("click", () => {
+            const value = input.value
+            if (!value) return alert("task cannot be empty")
+            todos.push({title: value, completed: false, id: Math.random()})
+            displayElement(todos)
+            input.value = ""
+        })
+
+    </script>
+</body>
+</html>
